@@ -1,98 +1,137 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+
+import { useRouter } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
-
 export default function HomeScreen() {
+  const router = useRouter();
+
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <SafeAreaView style={styles.container}>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <View style={styles.header}>
+          <Text style={styles.logo}>EcoReporte</Text>
+          <Text style={styles.subtitle}>
+            Cuida tu ciudad, reporta los problemas.
+          </Text>
+        </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        <View style={styles.welcome}>
+          <Text style={styles.welcomeTitle}>¡Hola!</Text>
+          <Text style={styles.welcomeText}>
+            Ayúdanos a mantener Cuenca limpia y segura.
+          </Text>
+        </View>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        <View style={styles.stats}>
+          <Text style={styles.statsTitle}>Mis reportes</Text>
+          <Text style={styles.statsNumber}>0</Text>
+          <Text style={styles.statsDescription}>
+            Reportes registrados
+          </Text>
+        </View>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        <Text style={styles.sectionTitle}>Acciones principales</Text>
+
+        <Pressable
+          style={styles.action}
+          onPress={() => router.push('/crear-reporte')}
+        >
+          <Text style={styles.actionTitle}>Crear reporte</Text>
+          <Text style={styles.actionText}>
+            Informa sobre un problema ambiental en tu sector.
+          </Text>
+        </Pressable>
+
+        <Pressable
+          style={styles.action}
+          onPress={() => router.push('/explore')}
+        >
+          <Text style={styles.actionTitle}>Consultar reportes</Text>
+          <Text style={styles.actionText}>
+            Revisa los reportes que has registrado.
+          </Text>
+        </Pressable>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    backgroundColor: '#F3F7F2',
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+  header: {
+    padding: 24,
+    backgroundColor: '#247A45',
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+  logo: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
   },
-  title: {
-    textAlign: 'center',
+  subtitle: {
+    fontSize: 14,
+    color: '#E2F2E5',
+    marginTop: 6,
   },
-  code: {
-    textTransform: 'uppercase',
+  welcome: {
+    padding: 24,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  welcomeTitle: {
+    fontSize: 25,
+    fontWeight: 'bold',
+    color: '#203D2A',
+  },
+  welcomeText: {
+    fontSize: 15,
+    color: '#647568',
+    marginTop: 8,
+  },
+  stats: {
+    backgroundColor: '#FFFFFF',
+    marginHorizontal: 20,
+    padding: 20,
+    borderRadius: 14,
+  },
+  statsTitle: {
+    fontSize: 17,
+    fontWeight: 'bold',
+    color: '#203D2A',
+  },
+  statsNumber: {
+    fontSize: 35,
+    fontWeight: 'bold',
+    color: '#247A45',
+    marginTop: 10,
+  },
+  statsDescription: {
+    color: '#647568',
+  },
+  sectionTitle: {
+    fontSize: 19,
+    fontWeight: 'bold',
+    color: '#203D2A',
+    marginHorizontal: 20,
+    marginTop: 28,
+    marginBottom: 12,
+  },
+  action: {
+    backgroundColor: '#FFFFFF',
+    marginHorizontal: 20,
+    marginBottom: 12,
+    padding: 18,
+    borderRadius: 14,
+  },
+  actionTitle: {
+    fontSize: 17,
+    fontWeight: 'bold',
+    color: '#247A45',
+  },
+  actionText: {
+    fontSize: 14,
+    color: '#647568',
+    marginTop: 6,
   },
 });
